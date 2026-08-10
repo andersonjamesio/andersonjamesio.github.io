@@ -1,8 +1,12 @@
-# Website Agent Department — Build Strategy (v3)
+# Website Agent Department — Build Strategy (v4)
 
-**Status:** Architecture locked. GAP-14 resolved by research into the GHL API — the finding inverted the delivery half of the system.
+**Status:** Architecture locked. Plan gating resolved (SaaS Pro). Delivery is automated except for one bounded human step.
 **Audience:** Fable 5 (implementation) and the operator.
-**Supersedes:** v2. §12 records the full change history.
+**Supersedes:** v3. §12 records the full change history.
+
+**Companion documents:**
+- [`AI-STUDIO-PROMPT-PROTOCOL.md`](./AI-STUDIO-PROMPT-PROTOCOL.md) — the six-stage prompt sequence and rule library
+- [`GHL-SYSTEM-DESIGN.md`](./GHL-SYSTEM-DESIGN.md) — agency system, client system, snapshot strategy, deployment sequence
 
 **Goal, stated precisely:** convert cold businesses into paying clients running a working website *and business system* in HighLevel. The demo is an instrument of persuasion, not the product. Every decision below is judged against conversion and deliverability.
 
@@ -41,11 +45,17 @@ AI Studio is a UI-only natural-language builder. The "Public API for Agent Studi
 
 **100 requests / 10 seconds** burst and **200,000 / day**, per marketplace app per resource (location or company). Response headers expose `X-RateLimit-*` for monitoring. Generous for our volume; the burst ceiling is what constrains concurrency during a client build.
 
-### 0.5 Two hard dependencies to verify before building
+### 0.5 Plan gating — resolved
 
-**Plan gating.** `snapshots.write`, `location.write`, and `saas.*` are reported as **unavailable on the $297 agency plan**. Fully automated sub-account creation may require a higher tier. If it is unavailable, sub-account creation stays a two-minute manual step and everything after it still automates — degraded, not blocked.
+**We are on SaaS Pro.** `snapshots.write`, `location.write`, and `saas.*` are all available. Sub-account creation from a snapshot, media upload, and full configuration automate end to end. GAP-18 is closed.
 
-**Anonymous rendering.** The automated path depends on **location-level custom values** (`{{custom_values.*}}`) rendering for anonymous visitors. These are distinct from **contact-level** values (`{{contact.*}}`), which only render once a visitor is identified. Sources conflate the two. Location values are designed for exactly this use — reusable static content across funnels and sites — but **M0 must verify it empirically** because the entire delivery model rests on it.
+**Anonymous rendering (GAP-17) is now low-stakes.** The delivery model no longer depends on it for page copy — see §1.2. Location custom values carry only operational data (phone, address, hours, booking URL). If rendering misbehaves there, a phone number displays wrong: visible and fixable in a minute, rather than a blank page.
+
+### 0.6 Snapshots carry the website
+
+Snapshots transfer **funnels, websites, workflows, pipelines, calendars, custom values, custom field definitions, forms, templates, tags, and trigger links.** They do **not** transfer contacts, integration credentials, connected domains, phone numbers, A2P registration, or conversation history.
+
+So the designed template page ships inside the snapshot. The operator never starts from a blank canvas.
 
 ### 0.6 V1 API is dead — and that is why `ghl-pipeline-deployer` is unusable
 
@@ -82,7 +92,33 @@ Pages cannot be created by API. Snapshots clone entire accounts. Custom values i
 
 **Honest trade:** this is a productised template business, not a bespoke design business. Given the API surface, bespoke-per-client and automation-at-volume are mutually exclusive. Every successful productised web agency works this way, and the 38 design skills are now spent making **five templates genuinely excellent** rather than making 500 sites individually mediocre. That is a better use of them.
 
-**Where AI Studio still earns its place:** as a hand-tool for building and iterating the templates themselves, and for occasional bespoke work outside the pipeline. It is simply not in the automated path.
+### 1.1 AI Studio is in the loop — as an executor, not a designer
+
+Page content cannot be written by API, so a human pastes it in. That is a fixed cost, and the protocol exists to make it small and reliable.
+
+**The governing observation:** AI Studio executes well and reasons poorly. So we do all the reasoning upstream and hand it a sequence of unambiguous instructions, each carrying only the knowledge it needs at that moment. It never decides anything — every color, size, word, and section order arrives pre-decided.
+
+Six stages: **Constitution → Design System → Structure → Content → Responsive → Conversion**, then a remediation loop driven by our own screenshot QA. Each stage repeats a compact **rules header**, because a rule stated once at the top of a long prompt is gone by the time it builds section eight.
+
+Our 38 design skills are long-form reasoning written for a capable model. They are distilled into a **prompt rule library** of terse imperatives, injected at the stage where each becomes actionable — responsive rules are useless before layout exists.
+
+Rule of distillation: every rule must be checkable from a screenshot. *"Use good hierarchy"* is unusable; *"body text minimum 16px"* is enforceable. Anything unverifiable belongs upstream in our reasoning, not in a prompt.
+
+Full spec: [`AI-STUDIO-PROMPT-PROTOCOL.md`](./AI-STUDIO-PROMPT-PROTOCOL.md). **Estimated human time per client: 15–25 minutes.**
+
+### 1.2 Static content, dynamic operations
+
+Make dynamic things static wherever possible. The split:
+
+| Content | Mechanism | Why |
+|---|---|---|
+| Headlines, body, services, testimonials, FAQ | **Static, typed via prompt** | Must be in HTML source for SEO. No render dependency. |
+| Phone, address, hours, booking URL, licence, tracking IDs | **Custom values** | Reusable, appears in many places, client updates centrally |
+| Images | **Media URL, static in page** | Alt text is content |
+
+Two reasons beyond simplicity. **SEO:** copy injected at render is weaker for crawlers than copy in the source, and we are selling websites. **Blast radius:** GAP-17 now touches only a handful of operational fields.
+
+The one screen that controls a client's operational data is also a genuine selling point on the demo call — and it is the entire justification for using custom values at all.
 
 ---
 
@@ -129,11 +165,19 @@ Google Sheet
      │
      │  ── client says yes ──
      ▼
- A10 IMPLEMENTER      Sub-account from snapshot → media upload → custom values
-                      → pipelines, calendars, automations. Fully deterministic.
+ A10 IMPLEMENTER      Sub-account from snapshot → overlay → media → custom
+                      values → calendars.  API, deterministic.
+     ▼
+ A11 OPERATOR         Runs the S0–S6 prompt protocol in AI Studio.
+                      15-25 min. The only manual step in the build.
+     ▼
+ A12 CONNECT          Domain, phone, A2P, integrations. Human — snapshots
+                      deliberately exclude credentials.
 ```
 
 **Concurrency:** A2–A8 parallel, cap 4. A10 is serial per client and bounded by the 100-req/10s burst limit.
+
+**Start A2P 10DLC registration at A10, not A12.** Carrier approval takes days, and every SMS workflow — including speed-to-lead, the highest-value automation we ship — is dead until it clears. Registering late means handing over a system whose best feature does not work.
 
 ---
 
@@ -218,9 +262,10 @@ Via `skill-creator`. Five, deliberately tight.
 | **`site-model`** | Owns `site.json`, template contracts, the validator, and renderers (HTML, SPEC, Lovable). | **P0** |
 | **`lead-qualifier`** | need × value × reachability, wrapping `owner-contact-tracer`. | **P0** |
 | **`ghl-deploy`** | **Rebuilt, not adapted.** OAuth2 V2 with token refresh. Sub-account from snapshot, media upload, custom-values injection, pipelines/calendars. Idempotent create-if-not-exists is the one idea worth keeping from the old skill. | **P0** |
+| **`prompt-protocol`** | Renders the S0–S6 prompt sequence and the operator console from `site.json`. Owns the prompt rule library — our design skills distilled into checkable imperatives. | **P0** |
 | **`demo-qa`** | Commercial + factual + slot gates. Technical gates stay with `impeccable` / `playwright-cli`. | P1 |
 
-**Retired:** `highlevel-ai-studio-prompt-generator`. Its premise — that we port to GHL by pasting a prompt — is now known to be the wrong mechanism. Its conversion decision tree (quiz for service businesses, lead capture for retail, reservation for hospitality) is genuinely good and moves into **template selection logic** in A4.
+**Reinstated, with a corrected premise:** `highlevel-ai-studio-prompt-generator` was retired in v3 on the belief that prompting was the wrong mechanism. It is in fact the *only* mechanism for page content — v3 was right that it cannot be the whole delivery path, wrong that it has no place. Its conversion decision tree (quiz for service businesses, lead capture for retail, reservation for hospitality) and its no-em-dash and mobile rules carry into `prompt-protocol` stage S5. What does not carry is the sheet write-back assumption and the one-shot mega-prompt shape.
 
 ---
 
@@ -233,8 +278,11 @@ Via `skill-creator`. Five, deliberately tight.
 | GAP-03 | Per-job state store + lease | Correctness under parallelism | **P0** |
 | GAP-04 | **Template library (N × M, parameterised, snapshotted)** | Everything — this *is* the product | **P0** |
 | GAP-05 | `ghl-deploy` on OAuth2 V2 | A10 | **P0** |
-| GAP-17 | **Verify anonymous custom-value rendering** | The entire delivery model | **P0** |
-| GAP-18 | **Confirm plan tier for `snapshots.write` / `location.write`** | Full vs. partial automation | **P0** |
+| GAP-19 | **Prompt rule library** — skills distilled to checkable imperatives | A11, and template quality | **P0** |
+| GAP-20 | **AI Studio behaviour profile** — context retention, prompt ceiling, can it edit a snapshot page, does it honour exact hex | Shape of the whole protocol | **P0** |
+| GAP-21 | A2P 10DLC registration lead time in the delivery schedule | Speed-to-lead ships broken without it | P1 |
+| GAP-17 | Verify anonymous custom-value rendering | Operational fields only — low blast radius now | P2 |
+| ~~GAP-18~~ | ~~Plan tier for `snapshots.write`~~ | **Resolved: SaaS Pro, all available** | — |
 | GAP-06 | Agency house style (expressed as themes) | Consistency floor | P1 |
 | GAP-08 | Fidelity harness (demo vs. delivered) | Now a regression test, not a risk | P1 |
 | GAP-09 | Preview hosting + noindex + expiry + takedown | A8, and a consent issue | P1 |
@@ -253,17 +301,17 @@ Via `skill-creator`. Five, deliberately tight.
 
 | # | Milestone | Delivers |
 |---|---|---|
-| **M0** | **Verification sprint** | Confirm anonymous custom-value rendering (GAP-17) and plan scopes (GAP-18). Build **one** template end to end by hand, snapshot it, clone to a test sub-account, inject values via API. **Nothing else starts first** — if GAP-17 fails, the delivery model changes and every downstream milestone moves. |
+| **M0** | **AI Studio behaviour profile** | Answer GAP-20 empirically: does it retain context across prompts, what is the practical prompt ceiling, can it edit a page that arrived in a snapshot, does it honour exact hex values. Build one template by hand, snapshot it, clone to a test sub-account, drive it through a draft S0–S6. **Nothing else starts first** — the protocol's shape depends on all four answers. |
 | M1 | Foundations | `deep-research`, per-job state, Sheets write-back, hosting + noindex/expiry |
-| M2 | Template library | 3 templates × 3 themes, photo-free variants, contracts + snapshots |
-| M3 | `site-model` | Schema, validator, HTML renderer, slot-completeness gate |
+| M2 | Prompt rule library | Skills distilled to checkable imperatives; validated against the M0 template |
+| M3 | Template library + `site-model` | 3 templates × 3 themes, photo-free variants, contracts, snapshots, schema, validator, HTML renderer |
 | M4 | Front of funnel | A0 Watcher, A1 Qualifier — qualified rows with owner contact |
 | M5 | Content | A2 Researcher + playbook cache, A3 Messaging with scored hooks |
 | M6 | Fit + assets | A4 Template Fit, A5 Asset Producer |
 | M7 | Compose + verify | A6 Composer, A7 four-gate QA |
 | M8 | Orchestration | A8 Publisher, Routine, fan-out — unattended batch of 10 |
 | M9 | Outreach | A9 + compliance, human release |
-| M10 | Delivery | `ghl-deploy` — a client live in GHL from `site.json` |
+| M10 | Delivery | `ghl-deploy` + `prompt-protocol` + operator console — a client live in GHL |
 | M11 | Learning | Outcome loop feeding hook scoring and template selection |
 
 ---
@@ -313,6 +361,8 @@ Only decisions the API research changed. v2's stage-level log (§4 of v2, in git
 ---
 
 ## 12. Change history
+
+**v4 — human in the loop, deliberately.** SaaS Pro closes GAP-18; sub-account creation automates fully. AI Studio returns to the architecture as an *executor* — page content cannot be API-written, so a human pastes it, and the six-stage prompt protocol makes that step small and reliable. Design skills distilled into a prompt rule library of checkable imperatives, injected per stage. Page copy becomes static (SEO, and it shrinks GAP-17 to operational fields). Agency and client systems separated — v3 conflated them, which would have shipped our sales pipeline inside the client snapshot. A2P 10DLC registration moved to the front of delivery. Added A11 Operator and A12 Connect. Opened GAP-19, GAP-20, GAP-21.
 
 **v3 — GHL API research.** Delivery half inverted. AI Studio removed from the pipeline (no API). Page creation confirmed impossible (read-only scopes). Template + snapshot + custom-values architecture adopted; fidelity becomes exact by construction. Art direction becomes theme selection. `ghl-pipeline-deployer` reclassified from "rework" to "rebuild" (dead V1 auth). Retired `highlevel-ai-studio-prompt-generator`. GAP-14 resolved; GAP-17, GAP-18 opened.
 
