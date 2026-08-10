@@ -1,0 +1,24 @@
+{
+  "$id": "qualification.schema.json",
+  "title": "qualification.json — A1 Qualifier verdict. Written BEFORE any expensive work.",
+  "type": "object",
+  "required": ["verdict", "need_score", "value_score", "reach"],
+  "properties": {
+    "verdict": { "enum": ["build", "park", "needs_input"], "description": "park = never built. needs_input = row missing required facts." },
+    "verdict_reason": { "type": "string" },
+    "need_score": { "type": "integer", "minimum": 0, "maximum": 5, "description": "5 = no site or a broken one; 0 = recently rebuilt, professional." },
+    "value_score": { "type": "integer", "minimum": 0, "maximum": 5, "description": "Category ticket size x review volume proxy." },
+    "reach": {
+      "type": "object",
+      "required": ["confidence"],
+      "properties": {
+        "confidence": { "enum": ["high", "medium", "low", "none"], "description": "From owner-contact-tracer's deterministic scorer. none => park." },
+        "owner_name": { "type": ["string", "null"] },
+        "owner_email": { "type": ["string", "null"] },
+        "owner_phone": { "type": ["string", "null"] },
+        "sources": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "existing_site_verdict": { "enum": ["none", "poor", "dated", "fine"], "description": "fine + low need => park." }
+  }
+}

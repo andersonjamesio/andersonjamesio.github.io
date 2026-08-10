@@ -1,0 +1,25 @@
+{
+  "$id": "hooks.schema.json",
+  "title": "hooks.json — A3 Messaging output. Three scored triples. A9 Outreach reuses these; it never invents a second voice.",
+  "type": "object",
+  "required": ["triples", "selected"],
+  "properties": {
+    "triples": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["hook", "hero_headline", "outreach_subject", "score"],
+        "properties": {
+          "hook": { "type": "string", "description": "The one researched, specific detail that proves we did the work." },
+          "hero_headline": { "type": "string" },
+          "outreach_subject": { "type": "string", "maxLength": 60 },
+          "score": { "type": "integer", "minimum": 0, "maximum": 10 },
+          "score_rationale": { "type": "string" }
+        }
+      }
+    },
+    "selected": { "type": "integer", "minimum": 0, "maximum": 2, "description": "Index of the triple used in site.json + first-touch outreach. Unused triples serve second-touch (workflow 2)." }
+  }
+}

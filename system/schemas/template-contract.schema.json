@@ -1,0 +1,48 @@
+{
+  "$id": "template-contract.schema.json",
+  "title": "contract.json — a template's slot contract. A contract is a schema; a site is an instance.",
+  "type": "object",
+  "required": ["id", "name", "sections"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "fits": { "type": "array", "items": { "type": "string" }, "description": "Business categories this template suits." },
+    "conversion_element": { "enum": ["quiz", "lead_form", "reservation"], "description": "From the conversion decision tree: quiz for service businesses, lead capture for retail, reservation for hospitality." },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "required", "slots"],
+        "properties": {
+          "key": { "type": "string", "description": "Section key. Matches BEGIN/END markers in render.html." },
+          "required": { "type": "boolean", "description": "Optional sections with empty governing slots are hidden, never half-rendered." },
+          "governing_slot": { "type": "string", "description": "For optional sections: the slot whose emptiness hides the whole section." },
+          "repeat": {
+            "type": "object",
+            "description": "Present when the section repeats (services, testimonials, faq).",
+            "properties": {
+              "min": { "type": "integer" },
+              "max": { "type": "integer" },
+              "slots": { "type": "array", "items": { "type": "string" }, "description": "Per-item slot suffixes, e.g. name, body." }
+            }
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["key", "required"],
+              "properties": {
+                "key": { "type": "string" },
+                "required": { "type": "boolean" },
+                "max_chars": { "type": "integer", "description": "Hard copy-length ceiling so layouts never break." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops_required": { "type": "array", "items": { "type": "string" }, "description": "Custom-value keys the template reads. Must all be present in site.json ops." },
+    "media_required": { "type": "array", "items": { "type": "string" } },
+    "media_required_photo_variant": { "type": "array", "items": { "type": "string" } }
+  }
+}

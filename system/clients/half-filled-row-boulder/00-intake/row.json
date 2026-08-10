@@ -1,0 +1,14 @@
+{
+  "business_name": "Half Filled Row",
+  "category": "",
+  "city": "Boulder",
+  "state": "CO",
+  "website": null,
+  "phone": null,
+  "email": null,
+  "contact_name": null,
+  "notes": "missing category on purpose \u2014 demonstrates needs_input",
+  "needs": [],
+  "slug": "half-filled-row-boulder",
+  "row_hash": "b6120241b9dc5b97"
+}

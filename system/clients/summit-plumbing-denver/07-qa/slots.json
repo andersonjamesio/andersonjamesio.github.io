@@ -1,0 +1,5 @@
+{
+  "gate": "slot-completeness",
+  "pass": true,
+  "errors": []
+}

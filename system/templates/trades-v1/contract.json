@@ -1,0 +1,82 @@
+{
+  "id": "trades-v1",
+  "name": "Trades & Home Services",
+  "fits": ["plumbing", "hvac", "electrical", "roofing", "landscaping", "garage-door", "pest-control", "cleaning"],
+  "conversion_element": "quiz",
+  "sections": [
+    {
+      "key": "hero", "required": true,
+      "slots": [
+        { "key": "hero.headline", "required": true, "max_chars": 60 },
+        { "key": "hero.sub", "required": true, "max_chars": 160 },
+        { "key": "hero.cta", "required": true, "max_chars": 24 },
+        { "key": "hero.cta_note", "required": false, "max_chars": 60 }
+      ]
+    },
+    {
+      "key": "trust", "required": true,
+      "repeat": { "min": 3, "max": 4, "slots": ["label"] },
+      "slots": []
+    },
+    {
+      "key": "problem", "required": true,
+      "slots": [
+        { "key": "problem.heading", "required": true, "max_chars": 70 },
+        { "key": "problem.body", "required": true, "max_chars": 280 },
+        { "key": "problem.pains.0", "required": true, "max_chars": 90 },
+        { "key": "problem.pains.1", "required": true, "max_chars": 90 },
+        { "key": "problem.pains.2", "required": true, "max_chars": 90 }
+      ]
+    },
+    {
+      "key": "guide", "required": true,
+      "slots": [
+        { "key": "guide.heading", "required": true, "max_chars": 70 },
+        { "key": "guide.empathy", "required": true, "max_chars": 220 },
+        { "key": "guide.authority", "required": true, "max_chars": 220 }
+      ]
+    },
+    {
+      "key": "services", "required": true,
+      "repeat": { "min": 3, "max": 6, "slots": ["name", "body"] },
+      "slots": [ { "key": "services.heading", "required": true, "max_chars": 60 } ]
+    },
+    {
+      "key": "plan", "required": true,
+      "slots": [
+        { "key": "plan.heading", "required": true, "max_chars": 60 },
+        { "key": "plan.steps.0.title", "required": true, "max_chars": 40 },
+        { "key": "plan.steps.0.body", "required": true, "max_chars": 140 },
+        { "key": "plan.steps.1.title", "required": true, "max_chars": 40 },
+        { "key": "plan.steps.1.body", "required": true, "max_chars": 140 },
+        { "key": "plan.steps.2.title", "required": true, "max_chars": 40 },
+        { "key": "plan.steps.2.body", "required": true, "max_chars": 140 }
+      ]
+    },
+    {
+      "key": "testimonials", "required": false, "governing_slot": "testimonial.0.quote",
+      "repeat": { "min": 0, "max": 3, "slots": ["quote", "author", "context"] },
+      "slots": [ { "key": "testimonials.heading", "required": false, "max_chars": 60 } ]
+    },
+    {
+      "key": "faq", "required": false, "governing_slot": "faq.0.q",
+      "repeat": { "min": 0, "max": 5, "slots": ["q", "a"] },
+      "slots": [ { "key": "faq.heading", "required": false, "max_chars": 60 } ]
+    },
+    {
+      "key": "final", "required": true,
+      "slots": [
+        { "key": "final.heading", "required": true, "max_chars": 70 },
+        { "key": "final.body", "required": true, "max_chars": 200 },
+        { "key": "final.cta", "required": true, "max_chars": 24 }
+      ]
+    }
+  ],
+  "ops_required": [
+    "business_name", "phone_display", "phone_primary", "address_city", "address_state",
+    "service_area", "hours_weekday", "hours_weekend", "booking_url", "review_link",
+    "license_number", "years_in_business"
+  ],
+  "media_required": ["logo"],
+  "media_required_photo_variant": ["hero"]
+}

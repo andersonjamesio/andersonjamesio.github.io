@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta:title}}</title>
+<meta name="description" content="{{meta:description}}">
+<!-- BEGIN demo-only -->
+<meta name="robots" content="noindex, nofollow">
+<!-- END demo-only -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "{{ops:business_name}}",
+  "telephone": "{{ops:phone_display}}",
+  "areaServed": "{{ops:service_area}}",
+  "address": { "@type": "PostalAddress", "addressLocality": "{{ops:address_city}}", "addressRegion": "{{ops:address_state}}" }
+}
+</script>
+<style>
+:root{
+  --bg:{{theme:color.bg}}; --surface:{{theme:color.surface}}; --surface2:{{theme:color.surface2}};
+  --ink:{{theme:color.ink}}; --muted:{{theme:color.muted}};
+  --accent:{{theme:color.accent}}; --accent-fg:{{theme:color.accent_fg}}; --accent-soft:{{theme:color.accent_soft}};
+  --border:{{theme:color.border}}; --footer-bg:{{theme:color.footer_bg}}; --footer-ink:{{theme:color.footer_ink}};
+  --display:{{theme:font.display}}; --body:{{theme:font.body}}; --dw:{{theme:font.display_weight}};
+  --r-sm:{{theme:radius.sm}}; --r-md:{{theme:radius.md}}; --r-lg:{{theme:radius.lg}};
+  --shadow:{{theme:shadow}}; --dur:{{theme:motion.duration}}; --ease:{{theme:motion.ease}};
+  --max:72rem; --gutter:clamp(1rem,4vw,2rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:2px}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.15;margin:0;overflow-wrap:break-word}
+h1{font-size:clamp(1.9rem,5.2vw,3.4rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.45rem,3.2vw,2.15rem);letter-spacing:-.015em}
+h3{font-size:1.12rem}
+p{margin:0 0 1rem;max-width:65ch}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem}
+
+/* buttons — one primary style, quieter secondary */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.75rem 1.5rem;border-radius:var(--r-md);font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;white-space:nowrap;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),background-color var(--dur) var(--ease)}
+.btn-primary{background:var(--accent);color:var(--accent-fg);box-shadow:var(--shadow)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-quiet{background:transparent;color:var(--ink);border-color:var(--border)}
+.btn-quiet:hover{background:var(--surface2)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:var(--dw);font-size:1.08rem;text-decoration:none}
+.brand img{height:36px;width:auto}
+.nav-phone{display:none;font-weight:700;text-decoration:none;color:var(--muted)}
+@media(min-width:768px){.nav-phone{display:inline}}
+@media(max-width:480px){
+  .brand{font-size:.95rem;white-space:nowrap}
+  .brand img{height:30px}
+  .nav .btn{padding:.55rem .95rem;font-size:.9rem}
+}
+
+/* hero */
+.hero{padding:clamp(3.5rem,9vw,6.5rem) 0;background:linear-gradient(180deg,var(--surface2),var(--bg))}
+.hero-grid{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:11fr 9fr}}
+.hero h1{max-width:16ch;text-wrap:balance}
+.hero .sub{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--muted);margin:1.1rem 0 1.6rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+.cta-note{font-size:.9rem;color:var(--muted)}
+.hero-media{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow)}
+.hero-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+/* photo-free variant: typographic panel replaces the photo */
+body.photo-free .hero-media{display:none}
+body.photo-free .hero-grid{grid-template-columns:1fr;max-width:52rem}
+body.photo-free .hero{background:linear-gradient(135deg,var(--surface2) 0%,var(--bg) 55%),var(--bg)}
+body.photo-free .hero h1{max-width:18ch}
+
+/* trust strip */
+.trust{background:var(--footer-bg);color:var(--footer-ink);padding:1.1rem 0}
+.trust ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;justify-content:center}
+.trust li{display:flex;align-items:center;gap:.55rem;font-weight:600;font-size:.95rem}
+.trust li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+
+/* problem */
+.pains{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:1rem}
+@media(min-width:768px){.pains{grid-template-columns:repeat(3,1fr)}}
+.pains li{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--r-md);padding:1.1rem 1.25rem;font-weight:600}
+
+/* guide */
+.guide{background:var(--surface)}
+.guide-grid{display:grid;gap:2rem}
+@media(min-width:900px){.guide-grid{grid-template-columns:1fr 1fr;gap:3rem}}
+.guide-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.75rem}
+.guide-card h3{margin-bottom:.6rem}
+.guide-card p{margin:0;color:var(--muted)}
+
+/* services */
+.cards{display:grid;gap:1.25rem;margin-top:2rem}
+@media(min-width:700px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.6rem;display:flex;flex-direction:column;gap:.6rem;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card p{margin:0;color:var(--muted)}
+
+/* plan */
+.plan{background:var(--surface2)}
+.steps{display:grid;gap:1.25rem;margin-top:2rem;counter-reset:step}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{counter-increment:step;background:var(--surface);border-radius:var(--r-lg);padding:1.75rem;border:1px solid var(--border)}
+.step::before{content:counter(step);display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-weight:800;font-size:1.05rem;margin-bottom:1rem}
+.step h3{margin-bottom:.5rem}
+.step p{margin:0;color:var(--muted)}
+
+/* testimonials */
+.quotes{display:grid;gap:1.25rem;margin-top:2rem}
+@media(min-width:900px){.quotes{grid-template-columns:repeat(3,1fr)}}
+.quote{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.6rem;display:flex;flex-direction:column;gap:1rem}
+.quote blockquote{margin:0;font-size:1.02rem;line-height:1.55}
+.quote blockquote::before{content:"\201C";display:block;font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--accent)}
+.quote figcaption{font-size:.9rem;color:var(--muted);font-weight:600}
+
+/* faq */
+.faq-list{margin-top:2rem;display:grid;gap:.75rem;max-width:52rem}
+details{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md)}
+summary{cursor:pointer;padding:1.05rem 1.25rem;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--display);font-size:1.3rem;color:var(--accent);flex:none;transition:transform var(--dur) var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 1.25rem 1.15rem;margin:0;color:var(--muted)}
+
+/* final cta */
+.final{background:var(--footer-bg);color:var(--footer-ink);text-align:left}
+.final-inner{display:grid;gap:2rem;align-items:center}
+@media(min-width:900px){.final-inner{grid-template-columns:3fr 2fr}}
+.final h2{color:#fff}
+.final p{color:color-mix(in srgb,var(--footer-ink) 80%,transparent)}
+.final .btn-primary{box-shadow:none}
+.final-contact{display:grid;gap:.4rem;font-size:.98rem}
+.final-contact strong{font-size:1.35rem;font-family:var(--display)}
+.final-contact a{color:#fff;text-decoration:none;font-weight:700}
+
+/* footer */
+footer{background:var(--footer-bg);color:var(--footer-ink);border-top:1px solid color-mix(in srgb,var(--footer-ink) 18%,transparent);padding:2rem 0;font-size:.9rem}
+.foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
+.foot a{color:var(--footer-ink)}
+
+/* entrance animation — one per section; hidden state exists only once JS marks it,
+   so no-JS, print, and crawlers always get a fully visible page */
+.reveal.pending{opacity:0;transform:translateY(14px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+@media(prefers-reduced-motion:reduce){
+  .reveal.pending{opacity:1;transform:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+
+/* BEGIN demo-only */
+.demo-ribbon{background:var(--accent-soft);color:var(--ink);text-align:center;font-size:.82rem;font-weight:600;padding:.45rem var(--gutter)}
+/* END demo-only */
+</style>
+</head>
+<body class="{{variant}}">
+<!-- BEGIN demo-only -->
+<div class="demo-ribbon">Design concept prepared for {{ops:business_name}} · not a live business site · contact {{agency_email}} for removal</div>
+<!-- END demo-only -->
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="{{media:logo}}" alt="{{ops:business_name}} logo">{{ops:business_name}}</a>
+    <nav aria-label="Primary" style="display:flex;align-items:center;gap:1.25rem">
+      <a class="nav-phone" href="tel:{{ops:phone_primary}}">{{ops:phone_display}}</a>
+      <a class="btn btn-primary" href="{{ops:booking_url}}">{{slot:hero.cta}}</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">{{ops:address_city}}, {{ops:address_state}} · {{ops:service_area}}</span>
+        <h1 id="hero-h">{{slot:hero.headline}}</h1>
+        <p class="sub">{{slot:hero.sub}}</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="{{ops:booking_url}}">{{slot:hero.cta}}</a>
+          <a class="btn btn-quiet" href="tel:{{ops:phone_primary}}">Call {{ops:phone_display}}</a>
+        </div>
+        <p class="cta-note" style="margin-top:.9rem">{{slot:hero.cta_note}}</p>
+      </div>
+      <!-- BEGIN photo-only -->
+      <div class="hero-media"><img src="{{media:hero}}" alt="{{media:hero_alt}}"></div>
+      <!-- END photo-only -->
+    </div>
+  </section>
+
+  <div class="trust" role="note" aria-label="Credentials">
+    <div class="wrap"><ul>
+      <!-- BEGIN repeat:trust -->
+      <li>{{item.label}}</li>
+      <!-- END repeat:trust -->
+    </ul></div>
+  </div>
+
+  <section class="reveal" aria-labelledby="problem-h">
+    <div class="wrap">
+      <span class="eyebrow">The problem</span>
+      <h2 id="problem-h">{{slot:problem.heading}}</h2>
+      <p style="margin-top:1rem;color:var(--muted)">{{slot:problem.body}}</p>
+      <ul class="pains">
+        <li>{{slot:problem.pains.0}}</li>
+        <li>{{slot:problem.pains.1}}</li>
+        <li>{{slot:problem.pains.2}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="guide reveal" aria-labelledby="guide-h">
+    <div class="wrap">
+      <span class="eyebrow">Why {{ops:business_name}}</span>
+      <h2 id="guide-h">{{slot:guide.heading}}</h2>
+      <div class="guide-grid" style="margin-top:2rem">
+        <div class="guide-card"><h3>We get it</h3><p>{{slot:guide.empathy}}</p></div>
+        <div class="guide-card"><h3>We've done it</h3><p>{{slot:guide.authority}}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" aria-labelledby="services-h">
+    <div class="wrap">
+      <span class="eyebrow">Services</span>
+      <h2 id="services-h">{{slot:services.heading}}</h2>
+      <div class="cards">
+        <!-- BEGIN repeat:services -->
+        <div class="card"><h3>{{item.name}}</h3><p>{{item.body}}</p></div>
+        <!-- END repeat:services -->
+      </div>
+    </div>
+  </section>
+
+  <section class="plan reveal" aria-labelledby="plan-h">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2 id="plan-h">{{slot:plan.heading}}</h2>
+      <div class="steps">
+        <div class="step"><h3>{{slot:plan.steps.0.title}}</h3><p>{{slot:plan.steps.0.body}}</p></div>
+        <div class="step"><h3>{{slot:plan.steps.1.title}}</h3><p>{{slot:plan.steps.1.body}}</p></div>
+        <div class="step"><h3>{{slot:plan.steps.2.title}}</h3><p>{{slot:plan.steps.2.body}}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEGIN section:testimonials -->
+  <section class="reveal" aria-labelledby="quotes-h">
+    <div class="wrap">
+      <span class="eyebrow">Reviews</span>
+      <h2 id="quotes-h">{{slot:testimonials.heading}}</h2>
+      <div class="quotes">
+        <!-- BEGIN repeat:testimonials -->
+        <figure class="quote"><blockquote>{{item.quote}}</blockquote><figcaption>{{item.author}} · {{item.context}}</figcaption></figure>
+        <!-- END repeat:testimonials -->
+      </div>
+    </div>
+  </section>
+  <!-- END section:testimonials -->
+
+  <!-- BEGIN section:faq -->
+  <section class="reveal" aria-labelledby="faq-h" style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow">Questions</span>
+      <h2 id="faq-h">{{slot:faq.heading}}</h2>
+      <div class="faq-list">
+        <!-- BEGIN repeat:faq -->
+        <details><summary>{{item.q}}</summary><p>{{item.a}}</p></details>
+        <!-- END repeat:faq -->
+      </div>
+    </div>
+  </section>
+  <!-- END section:faq -->
+
+  <section class="final reveal" aria-labelledby="final-h">
+    <div class="wrap final-inner">
+      <div>
+        <h2 id="final-h">{{slot:final.heading}}</h2>
+        <p style="margin-top:1rem">{{slot:final.body}}</p>
+        <a class="btn btn-primary" href="{{ops:booking_url}}" style="margin-top:.5rem">{{slot:final.cta}}</a>
+      </div>
+      <div class="final-contact">
+        <strong>{{ops:business_name}}</strong>
+        <a href="tel:{{ops:phone_primary}}">{{ops:phone_display}}</a>
+        <span>Weekdays {{ops:hours_weekday}}</span>
+        <span>Weekends {{ops:hours_weekend}}</span>
+        <span>{{ops:address_city}}, {{ops:address_state}} · License {{ops:license_number}}</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© {{year}} {{ops:business_name}} · Serving {{ops:service_area}} for {{ops:years_in_business}} years</span>
+    <a href="{{ops:review_link}}">Read our reviews</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(function(el){
+    if (el.getBoundingClientRect().top < innerHeight) return;  // above the fold: never hide
+    el.classList.add('pending'); io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>

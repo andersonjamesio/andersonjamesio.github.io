@@ -1,0 +1,27 @@
+{
+  "id": "forest-cream",
+  "name": "Forest & Cream",
+  "mood": "Grounded, natural, quietly premium. Landscaping, pest control, cleaning.",
+  "color": {
+    "bg": "#F7F6EF",
+    "surface": "#FFFFFF",
+    "surface2": "#EDEBDD",
+    "ink": "#1F2A22",
+    "muted": "#5A665C",
+    "accent": "#2F5D3F",
+    "accent_fg": "#FFFFFF",
+    "accent_soft": "#DCE7DC",
+    "border": "#D6D4C4",
+    "footer_bg": "#1F2A22",
+    "footer_ink": "#E6E8DF"
+  },
+  "font": {
+    "display": "Georgia, 'Times New Roman', serif",
+    "body": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif",
+    "display_weight": "700",
+    "scale_note": "clamp-based; see template css"
+  },
+  "radius": { "sm": "4px", "md": "8px", "lg": "14px" },
+  "shadow": "0 8px 24px rgba(31,42,34,.10)",
+  "motion": { "duration": "220ms", "ease": "cubic-bezier(.2,.7,.3,1)" }
+}

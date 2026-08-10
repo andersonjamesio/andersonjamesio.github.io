@@ -1,0 +1,17 @@
+{
+  "category": "plumbing",
+  "custom_fields": [
+    { "name": "service_needed", "dataType": "SINGLE_OPTIONS", "options": ["Leak or burst pipe", "Blocked drain", "Water heater", "Remodel or install", "Other"], "model": "contact" },
+    { "name": "urgency", "dataType": "SINGLE_OPTIONS", "options": ["Emergency today", "This week", "Planning ahead"], "model": "contact" },
+    { "name": "property_type", "dataType": "SINGLE_OPTIONS", "options": ["House", "Apartment or condo", "Commercial"], "model": "contact" },
+    { "name": "job_address", "dataType": "TEXT", "model": "contact" },
+    { "name": "quote_amount", "dataType": "NUMERICAL", "model": "contact" },
+    { "name": "referral_source", "dataType": "TEXT", "model": "contact" },
+    { "name": "review_left", "dataType": "CHECKBOX", "model": "contact" }
+  ],
+  "calendar": { "default_duration_min": 60, "buffer_min": 30, "note": "Emergency slots same-day; planned work next-day+" },
+  "workflow_copy": {
+    "speed_to_lead_customer": "Hi {{contact.first_name}}, this is {{custom_values.business_name}}. Got your request about {{contact.service_needed}}. A real plumber will call you inside 5 minutes. If pipes are actively leaking, shut the main valve now — reply HELP for a walkthrough.",
+    "missed_call_textback": "Sorry we missed your call — we're on a job. Text us what's happening (a photo helps) and we'll respond in minutes. Emergencies: {{custom_values.emergency_phone}}."
+  }
+}

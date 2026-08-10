@@ -1,0 +1,20 @@
+{
+  "$id": "row.schema.json",
+  "title": "row.json — normalized sheet intake (A0 Watcher output)",
+  "type": "object",
+  "required": ["slug", "row_hash", "business_name", "category"],
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "{business}-{city} kebab-cased. Stable job identity." },
+    "row_hash": { "type": "string", "description": "sha256 of the normalized row. Edited row => new hash => reprocess. Unchanged row never reprocesses." },
+    "business_name": { "type": "string" },
+    "category": { "type": "string", "description": "Maps to playbooks/{category}.json" },
+    "city": { "type": "string" },
+    "state": { "type": "string" },
+    "website": { "type": ["string", "null"] },
+    "phone": { "type": ["string", "null"] },
+    "email": { "type": ["string", "null"] },
+    "contact_name": { "type": ["string", "null"] },
+    "notes": { "type": "string", "description": "Operator notes from the sheet. Input to A1/A2." },
+    "needs": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "business_name": "Summit Plumbing",
+  "phone_display": "(720) 555-0138",
+  "phone_primary": "+17205550138",
+  "address_city": "Denver",
+  "address_state": "CO",
+  "service_area": "Denver metro",
+  "hours_weekday": "7am to 7pm",
+  "hours_weekend": "8am to 5pm",
+  "booking_url": "#book",
+  "review_link": "https://example.com/g/summit-plumbing/reviews",
+  "license_number": "MP-00417",
+  "years_in_business": "16",
+  "emergency_phone": "(720) 555-0138",
+  "owner_name": "Mike Alvarez"
+}

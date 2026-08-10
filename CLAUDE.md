@@ -2,6 +2,25 @@
 
 This repo is the foundation for an AI-powered website agent that builds beautiful client websites. The `.claude/skills/` directory contains a curated library of design skills pulled from leading open-source skill repos.
 
+## The System (built)
+
+`system/` is the working pipeline — sheet row → qualified lead → researched brief → StoryBrand copy → composed `site.json` → rendered demo + GHL prompts + QA gates → outreach draft → GHL deployment. Start at `system/README.md`. Strategy and design docs live in `docs/` (strategy v4, AI Studio prompt protocol, GHL system design).
+
+**The invariant:** `site.json` is the single source of truth; every output (demo HTML, GHL page, S0–S6 prompts, Lovable prompt, SPEC, custom values) is a deterministic render of it via `system/bin/sitegen.py`. Never edit a render — edit the model and re-render.
+
+### Pipeline skills (this repo's own)
+| Skill | Stage |
+|-------|-------|
+| `deep-research` | A2 — business brief + category playbooks |
+| `lead-qualifier` | A1 — need × value × reachability before any build |
+| `site-model` | A6 — compose/validate/render `site.json` |
+| `demo-qa` | A7 — four gates + viewport screenshots |
+| `prompt-protocol` | A11 — S0–S6 AI Studio sequence + operator console |
+| `ghl-deploy` | A10 — snapshot sub-account, media, custom values (API v2) |
+
+### Pipeline agents
+`pipeline-researcher`, `pipeline-messaging`, `pipeline-composer`, `pipeline-qa` (`.claude/agents/`). Worked example proving the whole thing: `system/clients/summit-plumbing-denver/` (fictional business).
+
 ## Skill Inventory
 
 ### Visual Quality & Taste
