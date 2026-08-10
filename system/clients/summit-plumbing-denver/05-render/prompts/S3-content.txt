@@ -1,0 +1,135 @@
+STANDING RULES (these override anything that seems to conflict):
+- Paste text exactly as given. Never reword, shorten, or improve it.
+- Never add content, sections, stats, or claims I did not supply.
+- Use only the colors, fonts, and sizes from the design system I gave you.
+- Body text minimum 16px. Text contrast minimum 4.5:1.
+- One primary CTA style on the page. Secondary actions look quieter.
+- Nothing scrolls horizontally at any screen width.
+- No lorem ipsum. No emoji as icons. No more than two font families.
+- If something is missing, leave it empty and tell me. Do not invent a filler.
+
+Fill in the real content now. The text between the === markers is final. Paste it exactly. Do not reword, shorten, expand, or improve any part of it.
+
+=== HERO HEADLINE ===
+Denver plumbing, fixed today
+
+=== HERO SUBHEAD ===
+Licensed plumbers across Denver metro. On time, upfront pricing, and a real person on the phone in minutes.
+
+=== HERO BUTTON ===
+Book a plumber
+
+=== HERO NOTE ===
+No call-out fee when we do the work
+
+=== TRUST BAND ITEMS (one per line) ===
+Colorado license MP-00417
+4.9 stars from 212 Google reviews
+Serving Denver since 2009
+Insured and bonded
+
+=== PROBLEM HEADING ===
+A small leak never stays small
+
+=== PROBLEM PARAGRAPH ===
+Water damage grows by the hour. Waiting days for a callback turns a small fix into a major repair. You need a plumber who answers now.
+
+=== PROBLEM PAIN CARDS (one per line) ===
+Leaks and burst pipes spreading damage while you wait
+Drains blocked at the worst possible moment
+Water heaters failing on the coldest night of the year
+
+=== WHY-US HEADING ===
+The plumber your neighbors already use
+
+=== WHY-US CARD 1 (We get it) ===
+Nobody plans for a flooded kitchen. We answer the phone, show up in the window we promise, and explain the fix in plain English before we start.
+
+=== WHY-US CARD 2 (We've done it) ===
+Licensed and insured, serving Denver since 2009. Rated 4.9 stars by 212 Google reviewers. Flat-rate pricing, upfront, on every job.
+
+=== SERVICES HEADING ===
+What we fix
+
+=== SERVICE CARD 1 ===
+Emergency repairs
+Burst pipes, active leaks, and flooding. Same-day response across Denver metro.
+
+=== SERVICE CARD 2 ===
+Drain cleaning
+Blocked sinks, tubs, and sewer lines cleared right the first time.
+
+=== SERVICE CARD 3 ===
+Water heaters
+Repair or replace, tank or tankless, with honest advice on which saves you money.
+
+=== SERVICE CARD 4 ===
+Fixture install
+Faucets, toilets, disposals, and remodel rough-in, all done to code.
+
+=== PLAN HEADING ===
+Three steps to fixed
+
+=== STEP 1 ===
+Book online or call
+Pick a time on our calendar or call us. A real person answers.
+
+=== STEP 2 ===
+Get an upfront price
+We diagnose and quote a flat price before any work starts.
+
+=== STEP 3 ===
+Fixed, and cleaned up
+We do the work, test it, and leave your home the way we found it.
+
+=== REVIEWS HEADING ===
+What Denver says
+
+=== REVIEW 1 (verbatim customer quote) ===
+“Mike had our burst pipe fixed in under an hour. The price he quoted was the price we paid.”
+Sarah K. · Wash Park
+
+=== REVIEW 2 (verbatim customer quote) ===
+“Called at 7am with a dead water heater. Hot showers by dinner.”
+Dan R. · Aurora
+
+=== REVIEW 3 (verbatim customer quote) ===
+“Third time using them. Same story every time: on time, fair price, no mess.”
+Priya M. · Highlands Ranch
+
+=== FAQ HEADING ===
+Good questions
+
+=== FAQ 1 ===
+Q: Do you charge a call-out fee?
+A: No fee when we do the work. If you decline the quote, a small visit fee applies.
+
+=== FAQ 2 ===
+Q: Are you licensed and insured?
+A: Yes. Colorado master plumber license, insured and bonded. Our license number sits in the footer.
+
+=== FAQ 3 ===
+Q: How fast is emergency service?
+A: Same day across Denver metro. For active leaks we aim for two hours or less.
+
+=== FAQ 4 ===
+Q: Do you give exact prices?
+A: Yes. You get a flat-rate quote before work starts. The number we quote is the number you pay.
+
+=== FINAL HEADING ===
+Stop the leak before it spreads
+
+=== FINAL PARAGRAPH ===
+Book now and a licensed Denver plumber will be on the phone with you in minutes.
+
+=== FINAL BUTTON ===
+Book a plumber
+
+=== CONTACT BLOCK (final section, right side) ===
+Summit Plumbing
+(720) 555-0138 (link to call)
+Weekdays 7am to 7pm
+Weekends 8am to 5pm
+Denver, CO · License MP-00417
+
+When done, confirm that every block matches what I sent, word for word.

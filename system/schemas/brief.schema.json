@@ -1,0 +1,61 @@
+{
+  "$id": "brief.schema.json",
+  "title": "brief.json — A2 Researcher output. Every claim carries a source; unsourced claims are barred from copy.",
+  "type": "object",
+  "required": ["business", "proof", "sources", "asset_inventory"],
+  "properties": {
+    "business": {
+      "type": "object",
+      "properties": {
+        "services": { "type": "array", "items": { "type": "string" } },
+        "service_area": { "type": "string" },
+        "differentiators": { "type": "array", "items": { "type": "string" } },
+        "years_in_business": { "type": ["integer", "null"] },
+        "owner": { "type": ["string", "null"] },
+        "existing_site_critique": { "type": "string" }
+      }
+    },
+    "proof": {
+      "type": "object",
+      "properties": {
+        "reviews": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["quote", "source"],
+            "properties": {
+              "quote": { "type": "string", "description": "VERBATIM. Never edited, never invented." },
+              "author": { "type": "string" },
+              "source": { "type": "string", "description": "URL" },
+              "rating": { "type": "number" }
+            }
+          }
+        },
+        "credentials": { "type": "array", "items": { "type": "string" } },
+        "rating_summary": { "type": ["string", "null"], "description": "e.g. '4.9 stars across 212 Google reviews' — only if sourced." }
+      }
+    },
+    "asset_inventory": {
+      "type": "object",
+      "description": "Captured BEFORE art direction so A4 selects a direction it can resource.",
+      "properties": {
+        "logo": { "type": ["string", "null"] },
+        "usable_photos": { "type": "array", "items": { "type": "string" } },
+        "brand_colors_found": { "type": "array", "items": { "type": "string" } },
+        "licensing": { "enum": ["owned", "unknown", "none"] }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url", "claim", "confidence"],
+        "properties": {
+          "url": { "type": "string" },
+          "claim": { "type": "string" },
+          "confidence": { "enum": ["high", "medium", "low"], "description": "low-confidence claims may not appear in copy as fact." }
+        }
+      }
+    }
+  }
+}

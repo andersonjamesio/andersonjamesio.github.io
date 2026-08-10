@@ -1,0 +1,18 @@
+{
+  "business_name": "Summit Plumbing",
+  "category": "plumbing",
+  "city": "Denver",
+  "state": "CO",
+  "website": null,
+  "phone": "(720) 555-0138",
+  "email": "mike@example.com",
+  "contact_name": "Mike Alvarez",
+  "notes": "212 Google reviews at 4.9 stars, zero web presence. Owner asked cousin about a website last year per FB post.",
+  "needs": [
+    "website",
+    "booking",
+    "reviews"
+  ],
+  "slug": "summit-plumbing-denver",
+  "row_hash": "0b3ebb83846fbbb6"
+}

@@ -1,0 +1,29 @@
+STANDING RULES (these override anything that seems to conflict):
+- Paste text exactly as given. Never reword, shorten, or improve it.
+- Never add content, sections, stats, or claims I did not supply.
+- Use only the colors, fonts, and sizes from the design system I gave you.
+- Body text minimum 16px. Text contrast minimum 4.5:1.
+- One primary CTA style on the page. Secondary actions look quieter.
+- Nothing scrolls horizontally at any screen width.
+- No lorem ipsum. No emoji as icons. No more than two font families.
+- If something is missing, leave it empty and tell me. Do not invent a filler.
+
+Add the conversion elements.
+
+QUALIFYING QUIZ (before the form)
+3 questions, one at a time:
+1. What do you need help with? (options from the services on this page)
+2. How urgent is it? (Emergency today / This week / Planning ahead)
+3. Where is the property? (city or zip)
+Then a form capturing name, email, phone. Nothing more.
+
+After submit: show the booking calendar immediately. Never a dead thank-you page.
+
+CALENDAR
+Embed the booking calendar below the form. Heading: Book your visit
+
+CHAT WIDGET
+Bottom-right. Opening message: "Need a hand? Ask us anything about your Denver metro job."
+Capture name and email before offering the booking link. Must work on mobile.
+
+Every one of these must work on mobile.

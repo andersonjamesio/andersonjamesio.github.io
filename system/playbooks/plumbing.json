@@ -1,0 +1,40 @@
+{
+  "category": "plumbing",
+  "researched_at": "2026-08-10",
+  "refresh_after_days": 90,
+  "buying_trigger": "Something is leaking, blocked, or cold RIGHT NOW. Emergency search dominates; planned work (water heaters, remodels) is the minority. Speed of response is the #1 selection factor, ahead of price.",
+  "top_objection": "Fear of being overcharged or upsold. Second: will they actually show up in the window they promised.",
+  "search_intent": [
+    "emergency plumber near me",
+    "water heater replacement cost",
+    "drain cleaning [city]",
+    "licensed plumber [city]",
+    "plumber open now"
+  ],
+  "trust_signals": [
+    "License number displayed",
+    "Response-time promise with a number in it",
+    "Upfront / flat-rate pricing language",
+    "Google rating + review count",
+    "Years serving the specific area",
+    "Insured and bonded"
+  ],
+  "commodity_claims": [
+    "Your satisfaction is our priority",
+    "Quality you can trust",
+    "Family owned and operated (alone, without proof)",
+    "Best plumber in [city]",
+    "We treat your home like our own",
+    "No job too big or too small"
+  ],
+  "direction_presets": [
+    { "template": "trades-v1", "theme": "slate-amber", "when": "default" },
+    { "template": "trades-v1", "theme": "navy-copper", "when": "modern fleet, tech-forward brand" }
+  ],
+  "quiz_questions": [
+    "What do you need help with? (Leak or burst pipe / Blocked drain / Water heater / Remodel or install)",
+    "How urgent is it? (Emergency today / This week / Planning ahead)",
+    "Where is the property? (city or zip)"
+  ],
+  "notes": "Ticket size: service calls $150-450, water heaters $1.5-3.5k, repipes $4-15k. Seasonality: frozen/burst pipes spike in cold snaps; water heaters die in winter. Reviews mentioning a plumber BY NAME are the strongest proof asset this category produces."
+}

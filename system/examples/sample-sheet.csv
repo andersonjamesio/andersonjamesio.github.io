@@ -1,0 +1,3 @@
+business_name,category,city,state,phone,email,contact_name,website,notes,needs
+Summit Plumbing,plumbing,Denver,CO,(720) 555-0138,mike@example.com,Mike Alvarez,,"212 Google reviews at 4.9 stars, zero web presence. Owner asked cousin about a website last year per FB post.","website,booking,reviews"
+Half Filled Row,,Boulder,CO,,,,,"missing category on purpose — demonstrates needs_input",

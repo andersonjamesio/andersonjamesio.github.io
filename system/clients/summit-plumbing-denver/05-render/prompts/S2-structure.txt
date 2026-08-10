@@ -1,0 +1,29 @@
+STANDING RULES (these override anything that seems to conflict):
+- Paste text exactly as given. Never reword, shorten, or improve it.
+- Never add content, sections, stats, or claims I did not supply.
+- Use only the colors, fonts, and sizes from the design system I gave you.
+- Body text minimum 16px. Text contrast minimum 4.5:1.
+- One primary CTA style on the page. Secondary actions look quieter.
+- Nothing scrolls horizontally at any screen width.
+- No lorem ipsum. No emoji as icons. No more than two font families.
+- If something is missing, leave it empty and tell me. Do not invent a filler.
+
+Build the page skeleton only. Use the section labels below as visible placeholder headings. No real copy yet, no images yet.
+
+Sections in this exact order:
+1. HERO — full-width opening: headline left, supporting image right (or centered text if no image), primary button plus quiet phone button
+2. TRUST — slim dark horizontal band of credential chips, centered
+3. PROBLEM — heading, short paragraph, three pain cards in a row
+4. GUIDE — heading plus two side-by-side cards: empathy and authority
+5. SERVICES — heading plus a grid of equal-height service cards, three per row on desktop
+6. PLAN — heading plus three numbered step cards on the alternate surface tone
+7. TESTIMONIALS — heading plus up to three quote cards
+8. FAQ — heading plus an accordion list, one question open at a time
+9. FINAL — dark closing band: heading and button left, contact details right
+
+Layout notes:
+- Page content max width 1150px, centered, with comfortable side gutters
+- Sticky header: logo left, phone number and one CTA button right
+- Alternate the background tone between neighbouring sections for rhythm
+
+Show me the skeleton.

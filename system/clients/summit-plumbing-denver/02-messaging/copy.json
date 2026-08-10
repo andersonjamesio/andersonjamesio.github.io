@@ -1,0 +1,63 @@
+{
+  "_example_note": "FICTIONAL — A3 output. The composer selects from this into site.json slots verbatim.",
+  "meta": {
+    "title": "Summit Plumbing | Denver plumber, fixed today",
+    "description": "Licensed Denver plumbers with upfront flat-rate pricing. Emergency repairs, drains, water heaters. Book online and talk to a plumber in minutes."
+  },
+  "hero": {
+    "headline": "Denver plumbing, fixed today",
+    "sub": "Licensed plumbers across Denver metro. On time, upfront pricing, and a real person on the phone in minutes.",
+    "cta": "Book a plumber",
+    "cta_note": "No call-out fee when we do the work"
+  },
+  "trust": ["Colorado license MP-00417", "4.9 stars from 212 Google reviews", "Serving Denver since 2009", "Insured and bonded"],
+  "problem": {
+    "heading": "A small leak never stays small",
+    "body": "Water damage grows by the hour. Waiting days for a callback turns a small fix into a major repair. You need a plumber who answers now.",
+    "pains": [
+      "Leaks and burst pipes spreading damage while you wait",
+      "Drains blocked at the worst possible moment",
+      "Water heaters failing on the coldest night of the year"
+    ]
+  },
+  "guide": {
+    "heading": "The plumber your neighbors already use",
+    "empathy": "Nobody plans for a flooded kitchen. We answer the phone, show up in the window we promise, and explain the fix in plain English before we start.",
+    "authority": "Licensed and insured, serving Denver since 2009. Rated 4.9 stars by 212 Google reviewers. Flat-rate pricing, upfront, on every job."
+  },
+  "services": {
+    "heading": "What we fix",
+    "items": [
+      { "name": "Emergency repairs", "body": "Burst pipes, active leaks, and flooding. Same-day response across Denver metro." },
+      { "name": "Drain cleaning", "body": "Blocked sinks, tubs, and sewer lines cleared right the first time." },
+      { "name": "Water heaters", "body": "Repair or replace, tank or tankless, with honest advice on which saves you money." },
+      { "name": "Fixture install", "body": "Faucets, toilets, disposals, and remodel rough-in, all done to code." }
+    ]
+  },
+  "plan": {
+    "heading": "Three steps to fixed",
+    "steps": [
+      { "title": "Book online or call", "body": "Pick a time on our calendar or call us. A real person answers." },
+      { "title": "Get an upfront price", "body": "We diagnose and quote a flat price before any work starts." },
+      { "title": "Fixed, and cleaned up", "body": "We do the work, test it, and leave your home the way we found it." }
+    ]
+  },
+  "testimonials": {
+    "heading": "What Denver says",
+    "items_note": "verbatim from brief.json proof.reviews — the factual gate diffs these"
+  },
+  "faq": {
+    "heading": "Good questions",
+    "items": [
+      { "q": "Do you charge a call-out fee?", "a": "No fee when we do the work. If you decline the quote, a small visit fee applies." },
+      { "q": "Are you licensed and insured?", "a": "Yes. Colorado master plumber license, insured and bonded. Our license number sits in the footer." },
+      { "q": "How fast is emergency service?", "a": "Same day across Denver metro. For active leaks we aim for two hours or less." },
+      { "q": "Do you give exact prices?", "a": "Yes. You get a flat-rate quote before work starts. The number we quote is the number you pay." }
+    ]
+  },
+  "final": {
+    "heading": "Stop the leak before it spreads",
+    "body": "Book now and a licensed Denver plumber will be on the phone with you in minutes.",
+    "cta": "Book a plumber"
+  }
+}

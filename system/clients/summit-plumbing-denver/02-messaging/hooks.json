@@ -1,0 +1,27 @@
+{
+  "_example_note": "FICTIONAL — worked example.",
+  "triples": [
+    {
+      "hook": "Your customers wrote you a website's worth of praise. 212 reviews, plumbers named in person, prices confirmed. None of it is working for you, because there is no website for it to live on.",
+      "hero_headline": "Denver plumbing, fixed today",
+      "outreach_subject": "Your 212 reviews deserve a home",
+      "score": 9,
+      "score_rationale": "Cites their exact review count and the named-plumber pattern. Proves we read their reviews, not a mail-merge."
+    },
+    {
+      "hook": "When a pipe bursts at 9pm, Denver searches for a plumber and picks from the first three results. You are not in them, and you fix pipes faster than the ones who are.",
+      "hero_headline": "Your home, dry again today",
+      "outreach_subject": "The 9pm search you are losing",
+      "score": 7,
+      "score_rationale": "Strong stakes framing, category-generic evidence. Good second touch."
+    },
+    {
+      "hook": "You quoted a price and kept it, 212 times in a row, per your own reviews. Most plumbers cannot say it once. A site built around it would close jobs on its own.",
+      "hero_headline": "The price we quote is the price",
+      "outreach_subject": "The one thing 212 reviews agree on",
+      "score": 8,
+      "score_rationale": "Turns their strongest sourced proof into positioning. Strong, slightly long."
+    }
+  ],
+  "selected": 0
+}

@@ -1,0 +1,36 @@
+STANDING RULES (these override anything that seems to conflict):
+- Paste text exactly as given. Never reword, shorten, or improve it.
+- Never add content, sections, stats, or claims I did not supply.
+- Use only the colors, fonts, and sizes from the design system I gave you.
+- Body text minimum 16px. Text contrast minimum 4.5:1.
+- One primary CTA style on the page. Secondary actions look quieter.
+- Nothing scrolls horizontally at any screen width.
+- No lorem ipsum. No emoji as icons. No more than two font families.
+- If something is missing, leave it empty and tell me. Do not invent a filler.
+
+This is the complete design system. Use only these values.
+
+COLORS
+Background        #F6F5F1
+Surface           #FFFFFF
+Alt surface       #ECEAE3
+Text              #232B33
+Muted text        #5C6670
+Accent            #9A5E1C
+Accent text       #FFFFFF
+Border            #D8D5CC
+Dark band         #232B33 with text #E8E5DD
+
+The accent color appears only on primary buttons and key highlights. Nowhere else.
+
+TYPOGRAPHY
+Headings   -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif, weight 800
+Body       -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif, weight 400
+Sizes      hero headline largest on page, section headings clearly smaller, body 16px minimum
+Line height 1.2 headings, 1.6 body
+
+CORNERS  6px small, 10px medium, 16px large
+SHADOW   one elevation only: 0 8px 24px rgba(35,43,51,.10)
+MOTION   220ms transitions, hover states and one entrance per section only
+
+Confirm the palette and type scale. Build nothing yet.

@@ -1,0 +1,26 @@
+{
+  "_example_note": "FICTIONAL BUSINESS — worked example proving the pipeline end to end.",
+  "slug": "summit-plumbing-denver",
+  "status": "demo-ready",
+  "row_hash": "0b3ebb83846fbbb6",
+  "template": "trades-v1",
+  "theme": "slate-amber",
+  "variant": "photo-free",
+  "hook_selected": 0,
+  "qa": { "slots": "pass", "commercial": "pass", "factual": "pass", "craft": "pass", "overflow": "none at 390/768/1440" },
+  "asset_provenance": { "logo": "generated SVG (03-assets/logo.svg)", "photos": "none — photo-free variant" },
+  "demo_url": null,
+  "demo_expires": null,
+  "outreach": "drafted, awaiting human release",
+  "phases": {
+    "A0_watcher": "done (dispatch.py claim)",
+    "A1_qualifier": "done (build: need 5, value 5, reach high)",
+    "A2_researcher": "done (brief.json, 5 sources, 3 verbatim reviews)",
+    "A3_messaging": "done (brandscript, copy, 3 scored hook triples)",
+    "A4_A6_composer": "done (fit.md, site.json, 54 slots)",
+    "A7_qa": "done (4 gates pass, 4 screenshots)",
+    "A8_publisher": "pending (publish + write demo_url)",
+    "A9_outreach": "drafted",
+    "A10_implementer": "n/a until Won"
+  }
+}

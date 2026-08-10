@@ -1,0 +1,25 @@
+STANDING RULES (these override anything that seems to conflict):
+- Paste text exactly as given. Never reword, shorten, or improve it.
+- Never add content, sections, stats, or claims I did not supply.
+- Use only the colors, fonts, and sizes from the design system I gave you.
+- Body text minimum 16px. Text contrast minimum 4.5:1.
+- One primary CTA style on the page. Secondary actions look quieter.
+- Nothing scrolls horizontally at any screen width.
+- No lorem ipsum. No emoji as icons. No more than two font families.
+- If something is missing, leave it empty and tell me. Do not invent a filler.
+
+Make this work at every screen size.
+
+Breakpoints: 390 mobile, 768 tablet, 1440 desktop.
+
+1. Nothing scrolls horizontally at any width. Check this first; it is the most common failure.
+2. Tap targets minimum 44x44px on mobile.
+3. Multi-column layouts stack to one column below 768.
+4. Hero headline scales to roughly 60% of desktop size at 390, never below 28px.
+5. Section vertical padding halves on mobile, no more.
+6. Navigation collapses to one menu button below 768, keeping one visible CTA.
+7. Images never exceed 100% of their container.
+8. Sticky header never covers more than 15% of mobile viewport height.
+9. Check every section at 390 before reporting done.
+
+Walk through each section at 390 and tell me what you changed.

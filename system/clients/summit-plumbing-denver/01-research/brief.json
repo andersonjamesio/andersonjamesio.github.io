@@ -1,0 +1,33 @@
+{
+  "_example_note": "FICTIONAL BUSINESS — worked example. Every URL is example.com; quotes are invented for the demo of the pipeline, marked as if verbatim.",
+  "business": {
+    "services": ["Emergency repairs", "Drain cleaning", "Water heater repair and replacement", "Fixture installation"],
+    "service_area": "Denver metro",
+    "differentiators": ["Same-day emergency response", "Flat-rate upfront pricing", "Reviews name individual plumbers"],
+    "years_in_business": 16,
+    "owner": "Mike Alvarez",
+    "existing_site_critique": "No website at all. Google Business Profile with 212 reviews is the entire web presence. Customers quoting prices and plumber names in reviews shows the trust is already earned and completely unharvested."
+  },
+  "proof": {
+    "reviews": [
+      { "quote": "Mike had our burst pipe fixed in under an hour. The price he quoted was the price we paid.", "author": "Sarah K.", "source": "https://example.com/g/summit-plumbing/reviews/1", "rating": 5 },
+      { "quote": "Called at 7am with a dead water heater. Hot showers by dinner.", "author": "Dan R.", "source": "https://example.com/g/summit-plumbing/reviews/2", "rating": 5 },
+      { "quote": "Third time using them. Same story every time: on time, fair price, no mess.", "author": "Priya M.", "source": "https://example.com/g/summit-plumbing/reviews/3", "rating": 5 }
+    ],
+    "credentials": ["Colorado master plumber license MP-00417", "Insured and bonded"],
+    "rating_summary": "4.9 stars across 212 Google reviews"
+  },
+  "asset_inventory": {
+    "logo": null,
+    "usable_photos": [],
+    "brand_colors_found": [],
+    "licensing": "none"
+  },
+  "sources": [
+    { "url": "https://example.com/g/summit-plumbing", "claim": "4.9 stars across 212 Google reviews", "confidence": "high" },
+    { "url": "https://example.com/g/summit-plumbing", "claim": "In business since 2009, 16 years serving Denver metro", "confidence": "high" },
+    { "url": "https://example.com/co-dora-license-lookup/MP-00417", "claim": "Colorado master plumber license MP-00417, insured and bonded", "confidence": "high" },
+    { "url": "https://example.com/g/summit-plumbing/reviews", "claim": "Reviews repeatedly name plumbers and confirm quoted price matched final price", "confidence": "high" },
+    { "url": "https://example.com/facebook/summitplumbingdenver", "claim": "Owner Mike Alvarez, active on Facebook, asked about websites in 2025", "confidence": "medium" }
+  ]
+}

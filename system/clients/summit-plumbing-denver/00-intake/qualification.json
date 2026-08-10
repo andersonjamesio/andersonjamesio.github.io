@@ -1,0 +1,18 @@
+{
+  "_example_note": "FICTIONAL BUSINESS — worked example demonstrating the pipeline. All sources point at example.com.",
+  "verdict": "build",
+  "verdict_reason": "No web presence at all with 212 reviews of demand proof. Owner reachable at high confidence. Textbook need 5 / value 5.",
+  "need_score": 5,
+  "value_score": 5,
+  "reach": {
+    "confidence": "high",
+    "owner_name": "Mike Alvarez",
+    "owner_email": "mike@example.com",
+    "owner_phone": "(720) 555-0138",
+    "sources": [
+      "https://example.com/co-dora-license-lookup/MP-00417",
+      "https://example.com/facebook/summitplumbingdenver"
+    ]
+  },
+  "existing_site_verdict": "none"
+}
